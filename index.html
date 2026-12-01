@@ -1,332 +1,492 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Şahin Şanlı — Mobil Geliştirici</title>
-<meta name="description" content="Şahin Şanlı — Flutter ve native iOS ile mobil uygulamalar geliştiren Junior Mobil Geliştirici.">
+<meta name="description" content="Şahin Şanlı — iOS (Swift) ve Flutter ile mobil uygulamalar geliştiren yazılım mühendisi.">
+<meta name="theme-color" content="#EEECE7">
+<link rel="canonical" href="https://sahinsanli.github.io/">
 <meta property="og:title" content="Şahin Şanlı — Mobil Geliştirici">
-<meta property="og:description" content="Şahin Şanlı — Flutter ve native iOS ile mobil uygulamalar geliştiren Junior Mobil Geliştirici.">
+<meta property="og:description" content="iOS (Swift) ve Flutter ile mobil uygulamalar geliştiren yazılım mühendisi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sahinsanli.github.io/">
+<meta property="og:image" content="https://sahinsanli.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Şahin Şanlı — Mobil Geliştirici">
+<meta name="twitter:description" content="iOS (Swift) ve Flutter ile mobil uygulamalar geliştiren yazılım mühendisi.">
+<meta name="twitter:image" content="https://sahinsanli.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111110'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23FF4F1A'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Şahin Şanlı",
+  "url": "https://sahinsanli.github.io/",
+  "jobTitle": "Mobile Software Engineer",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Karadeniz Teknik Üniversitesi"
+  },
+  "knowsAbout": ["Swift", "SwiftUI", "UIKit", "Flutter", "Dart", "Firebase", "Clean Architecture"],
+  "sameAs": [
+    "https://github.com/sahinsanli",
+    "https://www.linkedin.com/in/%C5%9Fahin-%C5%9Fanl%C4%B1/"
+  ]
+}
+</script>
+<script>document.documentElement.classList.replace('no-js','js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- grain overlay -->
-<div class="grain" aria-hidden="true"></div>
+<!-- top scroll progress hairline -->
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
-<!-- progress bar -->
-<div class="progress-bar" aria-hidden="true"><span id="progressBar"></span></div>
-
-<!-- custom cursor -->
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
-
-<!-- preloader -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="preloader-inner">
-    <span class="pre-name">ŞS</span>
-    <span class="pre-bar"><span id="preBar"></span></span>
+<!-- ============ LOADER ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__row mono">
+      <span>Şahin Şanlı</span>
+      <span class="mono-raw">Portfolio — ©2026</span>
+    </div>
+    <div class="loader__row loader__row--bottom">
+      <span class="loader__label mono" data-i18n="loaderLabel">Yükleniyor</span>
+      <span class="loader__count" id="loaderCount">000</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
   </div>
 </div>
 
-<!-- ================= NAV ================= -->
-<header class="nav" id="nav">
-  <a class="nav-logo" href="#top" data-cursor>
-    <span class="logo-mark">ŞS</span>
-    <span class="logo-text">Şahin&nbsp;Şanlı</span>
-  </a>
-  <nav class="nav-links" aria-label="Main">
-    <a href="#work" data-i18n="navWork" data-cursor>İşler</a>
-    <a href="#about" data-i18n="navAbout" data-cursor>Hakkımda</a>
-    <a href="#experience" data-i18n="navExperience" data-cursor>Deneyim</a>
-    <a href="#contact" data-i18n="navContact" data-cursor>İletişim</a>
-  </nav>
-  <div class="nav-right">
-    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
-      <span data-lang-label>EN</span>
-    </button>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
+<!-- language curtain -->
+<div class="curtain" aria-hidden="true">
+  <span class="curtain__mask"><span class="curtain__label" lang="en">EN</span></span>
+</div>
+
+<!-- cursor + project preview -->
+<div class="cursor is-out" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<div class="preview" aria-hidden="true">
+  <div class="preview__frame">
+    <div class="preview__strip">
+      <!-- P01: Cozy Focus Room -->
+      <div class="pcard" style="--c:#DED0B6; --ink:#1A1611">
+        <div class="pcard__top mono-raw"><span>P / 01</span><span>2026</span></div>
+        <svg class="pcard__art pcard__art--rings" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="86" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+          <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-opacity=".32" stroke-width="1" stroke-dasharray="3 4"/>
+          <circle cx="100" cy="100" r="42" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/>
+          <circle class="ring-prog" cx="100" cy="100" r="86" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" pathLength="100" stroke-dasharray="68 100" transform="rotate(-90 100 100)"/>
+          <line x1="100" y1="100" x2="100" y2="66" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <line x1="100" y1="100" x2="124" y2="112" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="5" fill="currentColor"/>
+        </svg>
+        <div class="pcard__meta">
+          <div class="pcard__name serif">Cozy Focus <i>Room</i></div>
+          <div class="pcard__bottom mono-raw"><span>Flutter · Firebase · Audio</span><span>↗</span></div>
+        </div>
+      </div>
+
+      <!-- P02: SoundNoter -->
+      <div class="pcard" style="--c:#FF4F1A; --ink:#140804">
+        <div class="pcard__top mono-raw"><span>P / 02</span><span>2026</span></div>
+        <svg class="pcard__art pcard__art--wave" viewBox="0 0 200 130" fill="currentColor">
+          <rect x="8" y="54" width="7" height="22" rx="3.5"/>
+          <rect x="23" y="40" width="7" height="50" rx="3.5"/>
+          <rect x="38" y="22" width="7" height="86" rx="3.5"/>
+          <rect x="53" y="34" width="7" height="62" rx="3.5"/>
+          <rect x="68" y="10" width="7" height="110" rx="3.5"/>
+          <rect x="83" y="28" width="7" height="74" rx="3.5"/>
+          <rect x="98" y="44" width="7" height="42" rx="3.5"/>
+          <rect x="113" y="18" width="7" height="94" rx="3.5"/>
+          <rect x="128" y="36" width="7" height="58" rx="3.5"/>
+          <rect x="143" y="48" width="7" height="34" rx="3.5"/>
+          <rect x="158" y="26" width="7" height="78" rx="3.5"/>
+          <rect x="173" y="44" width="7" height="42" rx="3.5"/>
+          <rect x="188" y="56" width="7" height="18" rx="3.5"/>
+        </svg>
+        <div class="pcard__meta">
+          <div class="pcard__name serif">Sound<i>Noter</i></div>
+          <div class="pcard__bottom mono-raw"><span>SwiftUI · SwiftData · Gemini</span><span>↗</span></div>
+        </div>
+      </div>
+
+      <!-- P03: CineSync -->
+      <div class="pcard" style="--c:#1D1D1B; --ink:#EEECE7">
+        <div class="pcard__top mono-raw"><span>P / 03</span><span>2025</span></div>
+        <svg class="pcard__art pcard__art--frames" viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1.2">
+          <rect x="18" y="12" width="118" height="78" rx="2" stroke-opacity=".4"/>
+          <rect x="40" y="31" width="118" height="78" rx="2" stroke-opacity=".7"/>
+          <rect x="62" y="50" width="118" height="78" rx="2" fill="currentColor" fill-opacity=".08"/>
+          <path d="M113 77 l24 12 -24 12z" fill="currentColor" stroke="none"/>
+        </svg>
+        <div class="pcard__meta">
+          <div class="pcard__name serif">Cine<i>Sync</i></div>
+          <div class="pcard__bottom mono-raw"><span>Flutter · Clean Arch · TMDB</span><span>↗</span></div>
+        </div>
+      </div>
+
+      <!-- P04: Soundmap -->
+      <div class="pcard" style="--c:#BAC6B2; --ink:#121712">
+        <div class="pcard__top mono-raw"><span>P / 04</span><span>2025</span></div>
+        <svg class="pcard__art pcard__art--map" viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1.15">
+          <path d="M8 112 C 48 82, 72 122, 112 92 S 170 62, 194 82" stroke-opacity=".5"/>
+          <path d="M8 88 C 46 60, 74 98, 114 68 S 168 40, 194 58" stroke-opacity=".75"/>
+          <path d="M8 64 C 42 38, 78 74, 116 44 S 166 18, 194 34"/>
+          <path d="M8 40 C 40 16, 80 50, 118 20 S 164 -4, 194 10" stroke-opacity=".45"/>
+          <circle cx="114" cy="68" r="22" stroke-dasharray="2.5 4"/>
+          <circle cx="114" cy="68" r="5.5" fill="currentColor"/>
+        </svg>
+        <div class="pcard__meta">
+          <div class="pcard__name serif">Sound<i>map</i></div>
+          <div class="pcard__bottom mono-raw"><span>UIKit · MapKit · AVFoundation</span><span>↗</span></div>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" data-cursor="hover">
+    <span class="nav__dot"></span><span>Şahin Şanlı</span>
+  </a>
+  <span class="nav__role mono-raw" data-i18n="navRole">Mobil Geliştirici — iOS &amp; Flutter</span>
+  <nav class="nav__links" aria-label="Ana menü">
+    <a class="roll" href="#work" data-cursor="hover"><span data-i18n="navWork">İşler</span></a>
+    <a class="roll" href="#about" data-cursor="hover"><span data-i18n="navAbout">Hakkımda</span></a>
+    <a class="roll" href="#experience" data-cursor="hover"><span data-i18n="navExperience">Deneyim</span></a>
+    <a class="roll" href="#contact" data-cursor="hover"><span data-i18n="navContact">İletişim</span></a>
+  </nav>
+  <div class="nav__lang mono-raw" role="group" aria-label="Dil / Language">
+    <button type="button" data-lang="tr" lang="tr" data-cursor="hover">TR</button>
+    <span>/</span>
+    <button type="button" data-lang="en" lang="en" data-cursor="hover">EN</button>
+  </div>
+  <button type="button" class="nav__menu mono" aria-expanded="false" aria-controls="menu">
+    <span class="nav__menu-open" data-i18n="menuOpen">Menü</span>
+    <span class="nav__menu-close" data-i18n="menuClose">Kapat</span>
+  </button>
 </header>
 
-<!-- mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <nav>
-    <a href="#work" data-i18n="navWork">İşler</a>
-    <a href="#about" data-i18n="navAbout">Hakkımda</a>
-    <a href="#experience" data-i18n="navExperience">Deneyim</a>
-    <a href="#contact" data-i18n="navContact">İletişim</a>
+<div class="menu" id="menu">
+  <nav class="menu__links" aria-label="Mobil menü">
+    <a href="#work"><span class="mono-raw">01</span><span data-i18n="navWork">İşler</span></a>
+    <a href="#about"><span class="mono-raw">02</span><span data-i18n="navAbout">Hakkımda</span></a>
+    <a href="#experience"><span class="mono-raw">03</span><span data-i18n="navExperience">Deneyim</span></a>
+    <a href="#contact"><span class="mono-raw">04</span><span data-i18n="navContact">İletişim</span></a>
   </nav>
+  <div class="menu__foot mono-raw">
+    <a href="mailto:sahinsanli123@gmail.com">sahinsanli123@gmail.com</a>
+    <span class="menu__lang">
+      <button type="button" data-lang="tr" lang="tr">TR</button> / <button type="button" data-lang="en" lang="en">EN</button>
+    </span>
+  </div>
 </div>
 
-<main id="top">
+<main class="page" id="top">
 
-<!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="orb orb-a"></div>
-    <div class="orb orb-b"></div>
-    <div class="grid-lines"></div>
-    <div class="noise-vignette"></div>
-  </div>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__top">
+      <div class="hero__meta grid">
+        <div class="hero__col">
+          <span class="m"><span class="mono" data-i18n="heroRole">Yazılım Mühendisi</span></span>
+          <span class="m"><span class="mono-raw muted" data-i18n="heroRole2">Mobil — iOS / Flutter</span></span>
+        </div>
+        <div class="hero__col">
+          <span class="m"><span class="mono" data-i18n="heroLoc">Türkiye merkezli</span></span>
+          <span class="m"><span class="mono-raw muted"><span data-clock>--:--:--</span> GMT+3</span></span>
+        </div>
+        <div class="hero__col">
+          <span class="m"><span class="mono"><i class="status-dot"></i><span data-i18n="heroAvailable">Yeni fırsatlara açık</span></span></span>
+          <span class="m"><span class="mono muted" data-i18n="heroAvailable2">Tam zamanlı roller</span></span>
+        </div>
+        <div class="hero__col hero__col--end">
+          <span class="m"><a class="mono-raw roll" href="https://github.com/sahinsanli" target="_blank" rel="noopener noreferrer" data-cursor="hover"><span>GitHub ↗</span></a></span>
+          <span class="m"><a class="mono-raw muted roll" href="https://www.linkedin.com/in/%C5%9Fahin-%C5%9Fanl%C4%B1/" target="_blank" rel="noopener noreferrer" data-cursor="hover"><span>LinkedIn ↗</span></a></span>
+        </div>
+      </div>
+      <span class="hero__rule" aria-hidden="true"></span>
+    </div>
 
-  <div class="hero-inner">
-    <p class="hero-eyebrow reveal">
-      <span class="pulse-dot"></span>
-      <span data-i18n="heroAvailable">Yeni fırsatlara açığım</span>
-    </p>
+    <div class="hero__mid grid">
+      <a class="hero__scroll mono" href="#work" data-cursor="hover">
+        <span class="hero__scroll-line"></span>
+        <span data-i18n="scrollHint">Seçili işler (04)</span>
+      </a>
+      <p class="hero__intro" data-i18n-html="heroIntro">iOS ve Flutter ile <em>hissi doğru</em> mobil uygulamalar geliştiriyorum — ilk fikirden çalışan ürüne kadar.</p>
+    </div>
 
-    <h1 class="hero-title">
-      <span class="line" data-text="ŞAHİN"><span>ŞAHİN</span></span>
-      <span class="line stroke" data-text="ŞANLI"><span>ŞANLI</span></span>
+    <h1 class="hero__name" aria-label="Şahin Şanlı">
+      <span class="hero__name-inner" aria-hidden="true">Şahin Şanlı</span>
     </h1>
+  </section>
 
-    <p class="hero-roles">
-      <span data-i18n="role1">Mobil Geliştirici</span><i>✦</i>
-      <span data-i18n="role2">Flutter</span><i>✦</i>
-      <span data-i18n="role3">iOS</span>
-    </p>
-
-    <div class="hero-cta">
-      <a href="#work" class="btn btn-primary" data-cursor>
-        <span data-i18n="ctaWork">İşlerimi gör</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="mailto:sahinsanli123@gmail.com" class="btn btn-ghost" data-cursor>
-        <span data-i18n="ctaContact">İletişime geç</span>
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-scroll" aria-hidden="true">
-    <span data-i18n="scrollHint">Kaydır</span>
-    <svg width="14" height="22" viewBox="0 0 14 22" fill="none"><rect x="1" y="1" width="12" height="20" rx="6" stroke="currentColor" stroke-width="1.2"/><circle class="wheel" cx="7" cy="6" r="2" fill="currentColor"/></svg>
-  </div>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track" id="marqueeTrack">
-      <span>SWIFT</span><em>✦</em><span>FLUTTER</span><em>✦</em><span>SWIFTUI</span><em>✦</em><span>UIKIT</span><em>✦</em><span>FIREBASE</span><em>✦</em><span>CLEAN ARCHITECTURE</span><em>✦</em><span>MAPKIT</span><em>✦</em><span>DART</span><em>✦</em>
-      <span>SWIFT</span><em>✦</em><span>FLUTTER</span><em>✦</em><span>SWIFTUI</span><em>✦</em><span>UIKIT</span><em>✦</em><span>FIREBASE</span><em>✦</em><span>CLEAN ARCHITECTURE</span><em>✦</em><span>MAPKIT</span><em>✦</em><span>DART</span><em>✦</em>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WORK ================= -->
-<section class="section" id="work">
-  <div class="section-head reveal">
-    <span class="sec-index">01</span>
-    <h2 class="sec-title"><span data-i18n="workTitle">Seçili</span> <span class="accent" data-i18n="workTitleAccent">İşler</span></h2>
-    <p class="sec-sub" data-i18n="workSub">Uçtan uca geliştirdiğim mobil uygulamalar</p>
-  </div>
-
-  <div class="projects">
-
-    <a class="project reveal" href="https://github.com/sahinsanli/CozyFocus" target="_blank" rel="noopener noreferrer" data-cursor data-tilt>
-      <div class="project-num">P·01</div>
-      <div class="project-main">
-        <div class="project-tags">
-          <span>Flutter</span><span>Firebase</span><span>just_audio</span>
-        </div>
-        <h3>Cozy Focus Room</h3>
-        <p data-i18n="p1desc">Tamamlanan odak oturumlarıyla odanı dekore eden, oyunlaştırılmış Pomodoro uygulaması. Çok kanallı ses mikseri, çevrimdışı çalışma ve Firebase Auth + Firestore ile bulut senkronizasyonu; Türkçe/İngilizce dil desteği.</p>
-      </div>
-      <div class="project-meta">
-        <span class="project-year">2026</span>
-        <span class="project-type">Flutter</span>
-        <span class="project-arrow">↗</span>
-      </div>
-    </a>
-
-    <a class="project reveal" href="https://github.com/sahinsanli/SoundNoter" target="_blank" rel="noopener noreferrer" data-cursor data-tilt>
-      <div class="project-num">P·02</div>
-      <div class="project-main">
-        <div class="project-tags">
-          <span>SwiftUI</span><span>SwiftData</span><span>Gemini API</span>
-        </div>
-        <h3>SoundNoter</h3>
-        <p data-i18n="p2desc">Google Gemini API ile ses kayıtlarını otomatik transkribe eden ve özetleyen iOS uygulaması. SwiftData ile tam offline erişim. Mezuniyet projesi.</p>
-      </div>
-      <div class="project-meta">
-        <span class="project-year">2026</span>
-        <span class="project-type">iOS</span>
-        <span class="project-arrow">↗</span>
-      </div>
-    </a>
-
-    <a class="project reveal" href="https://github.com/sahinsanli/CineSync-" target="_blank" rel="noopener noreferrer" data-cursor data-tilt>
-      <div class="project-num">P·03</div>
-      <div class="project-main">
-        <div class="project-tags">
-          <span>Flutter</span><span>TMDB API</span><span>Firebase</span>
-        </div>
-        <h3>CineSync</h3>
-        <p data-i18n="p2desc">Film izleme listesi uygulaması. Clean Architecture, Repository pattern ve dependency injection; state için Provider, ağ için Dio, bulut senkronizasyonu için Firebase Auth + Firestore.</p>
-      </div>
-      <div class="project-meta">
-        <span class="project-year">2025</span>
-        <span class="project-type">Flutter</span>
-        <span class="project-arrow">↗</span>
-      </div>
-    </a>
-
-    <a class="project reveal" href="https://github.com/sahinsanli/Soundmap" target="_blank" rel="noopener noreferrer" data-cursor data-tilt>
-      <div class="project-num">P·04</div>
-      <div class="project-main">
-        <div class="project-tags">
-          <span>UIKit</span><span>MapKit</span><span>AVFoundation</span><span>Firebase</span>
-        </div>
-        <h3>Soundmap</h3>
-        <p data-i18n="p4desc">Harita tabanlı ses keşif uygulaması: harita entegrasyonu, ses kayıt/oynatma, arayüz ve Firebase altyapısı dahil uçtan uca geliştirdim; 1 ayda tasarımdan çalışan ürüne taşıdım.</p>
-      </div>
-      <div class="project-meta">
-        <span class="project-year">2025</span>
-        <span class="project-type">iOS</span>
-        <span class="project-arrow">↗</span>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<!-- ================= ABOUT + SKILLS ================= -->
-<section class="section" id="about">
-  <div class="section-head reveal">
-    <span class="sec-index">02</span>
-    <h2 class="sec-title"><span data-i18n="aboutTitle">Hakkımda &</span> <span class="accent" data-i18n="aboutTitleAccent">Yetenekler</span></h2>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p class="lead" data-i18n="aboutLead">Karadeniz Teknik Üniversitesi Yazılım Mühendisliği mezunuyum (2026).</p>
-      <p data-i18n="aboutP1">Flutter ve native iOS (Swift) ile Firebase ve harici API entegrasyonlu mobil uygulamalar geliştiriyorum. Soundmap'i staj sürecinde harita entegrasyonu, ses kayıt/oynatma ve Firebase altyapısıyla uçtan uca geliştirdim; SoundNoter'da Gemini API ile ses kayıtlarını metne çeviren ve özetleyen bir iOS uygulaması yaptım.</p>
-      <p data-i18n="aboutP2">Kodlama ajanlarıyla (Codex, Claude) çalışıyorum; mimari, tasarım ve kalite kararlarını kendim yönetiyorum. Mobil uygulamalara AI özelliklerini entegre etmeye de ilgi duyuyorum.</p>
-      <div class="about-facts">
-        <div class="fact">
-          <strong>3</strong>
-          <span data-i18n="fact1">Staj</span>
-        </div>
-        <div class="fact">
-          <strong>4</strong>
-          <span data-i18n="fact2">Mobil uygulama</span>
-        </div>
-        <div class="fact">
-          <strong>2</strong>
-          <span data-i18n="fact3">Platform — iOS & Flutter</span>
-        </div>
-      </div>
+  <!-- ============ ABOUT / STATEMENT ============ -->
+  <section class="about section" id="about">
+    <div class="sec-head grid">
+      <span class="label mono-raw">(01)</span>
+      <span class="label mono" data-i18n="navAbout">Hakkımda</span>
     </div>
 
-    <div class="skills-panel reveal">
-      <h3 class="panel-title" data-i18n="skillsTitle">Yetenekler</h3>
-      <div class="skill-group">
-        <h4 data-i18n="skillCat1">Mobil</h4>
-        <div class="chips">
-          <span class="chip">Swift</span><span class="chip">UIKit</span><span class="chip">SwiftUI</span><span class="chip">SwiftData</span><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Provider</span>
+    <div class="statement-wrap grid">
+      <p class="statement" data-i18n-html="statement">Yazılım mühendisiyim. Swift ve Flutter ile <em>detayı</em> önemseyen, her <em>dokunuşu</em> iyi hissettiren mobil deneyimler tasarlayıp kodluyorum.</p>
+    </div>
+
+    <div class="about__grid grid">
+      <div class="about__facts">
+        <div class="fact" data-reveal>
+          <span class="fact__num" data-count="3">3</span>
+          <span class="fact__label mono" data-i18n="fact1">Staj</span>
+        </div>
+        <div class="fact" data-reveal>
+          <span class="fact__num" data-count="4">4</span>
+          <span class="fact__label mono" data-i18n="fact2">Mobil uygulama</span>
+        </div>
+        <div class="fact" data-reveal>
+          <span class="fact__num" data-count="2">2</span>
+          <span class="fact__label mono-raw" data-i18n="fact3">Platform — iOS &amp; Flutter</span>
         </div>
       </div>
-      <div class="skill-group">
-        <h4 data-i18n="skillCat2">Platform Çerçeveleri</h4>
-        <div class="chips">
-          <span class="chip">CoreLocation</span><span class="chip">MapKit</span><span class="chip">AVFoundation</span><span class="chip">just_audio</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4 data-i18n="skillCat3">Backend & Araçlar</h4>
-        <div class="chips">
-          <span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Gemini API</span><span class="chip">TMDB API</span><span class="chip">Git</span><span class="chip">Linux</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4 data-i18n="skillCat4">Mimari & Dil</h4>
-        <div class="chips">
-          <span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">Repository Pattern</span><span class="chip">Dependency Injection</span><span class="chip">C / C++ / Java</span>
-        </div>
+      <div class="about__text">
+        <p class="about__lead" data-split data-i18n="aboutLead">Karadeniz Teknik Üniversitesi Yazılım Mühendisliği mezunuyum (2026).</p>
+        <p data-reveal data-i18n="aboutP1">Flutter ve native iOS (Swift) ile Firebase ve harici API entegrasyonlu mobil uygulamalar geliştiriyorum.</p>
+        <p data-reveal data-i18n="aboutP2">Kodlama ajanlarıyla (Codex, Claude) çalışıyorum; mimari, tasarım ve kalite kararlarını kendim yönetiyorum.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section class="section" id="experience">
-  <div class="section-head reveal">
-    <span class="sec-index">03</span>
-    <h2 class="sec-title"><span data-i18n="expTitle">Deneyim &</span> <span class="accent" data-i18n="expTitleAccent">Eğitim</span></h2>
-  </div>
-
-  <div class="timeline">
-    <div class="tl-item reveal">
-      <div class="tl-dot"></div>
-      <div class="tl-when">09/2025 — 01/2026</div>
-      <div class="tl-body">
-        <h3 data-i18n="e1role">Uzun Dönem Yazılım Mühendisliği Stajyeri</h3>
-        <span class="tl-org">Deka Teknoloji</span>
-        <p data-i18n="e1desc">Hollanda merkezli bir web uygulaması için otomatik UI testleri ve kalite süreçlerinde görev aldım.</p>
-      </div>
+  <!-- ============ WORK ============ -->
+  <section class="work section" id="work" data-theme="dark">
+    <div class="sec-head grid">
+      <span class="label mono-raw">(02)</span>
+      <span class="label mono" data-i18n="workSub">Uçtan uca geliştirdiğim mobil uygulamalar</span>
     </div>
-
-    <div class="tl-item reveal">
-      <div class="tl-dot"></div>
-      <div class="tl-when">07/2025 — 09/2025</div>
-      <div class="tl-body">
-        <h3 data-i18n="e2role">iOS Geliştirici Stajyeri</h3>
-        <span class="tl-org">Kafein Yazılım</span>
-        <p data-i18n="e2desc">Soundmap'i UIKit, CoreLocation, MapKit, AVFoundation ve Firebase ile uçtan uca geliştirdim; 1 ayda tasarımdan çalışan ürüne taşıdım.</p>
-      </div>
-    </div>
-
-    <div class="tl-item reveal">
-      <div class="tl-dot"></div>
-      <div class="tl-when">07/2024 — 08/2024</div>
-      <div class="tl-body">
-        <h3 data-i18n="e3role">Flutter Geliştirici Stajyeri</h3>
-        <span class="tl-org">Bilsoft Yazılım</span>
-        <p data-i18n="e3desc">Şirketin ön muhasebe yazılımı için muhasebe terimlerini öğreten Flutter uygulamasını sıfırdan tasarlayıp geliştirdim; kurumsal kimliğe uygun özel arayüz uyguladım.</p>
-      </div>
-    </div>
-
-    <div class="tl-item reveal edu">
-      <div class="tl-dot"></div>
-      <div class="tl-when">2022 — 2026</div>
-      <div class="tl-body">
-        <h3 data-i18n="eduRole">Yazılım Mühendisliği</h3>
-        <span class="tl-org" data-i18n="eduOrg">Karadeniz Teknik Üniversitesi</span>
-        <p data-i18n="eduDesc">Lisans derecesi.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="section contact" id="contact">
-  <div class="contact-inner reveal">
-    <p class="contact-eyebrow" data-i18n="contactEyebrow">Bir sonraki projen mi var?</p>
-    <h2 class="contact-title">
-      <span data-i18n="contactLine1">Birlikte bir şeyler</span><br>
-      <span class="stroke" data-i18n="contactLine2">inşa edelim</span>
+    <h2 class="big-title">
+      <span data-split data-i18n="workTitle">Seçili İşler</span><sup class="big-title__count serif">(04)</sup>
     </h2>
-    <a class="contact-mail" href="mailto:sahinsanli123@gmail.com" data-cursor>sahinsanli123@gmail.com</a>
-    <div class="contact-links">
-      <a href="https://github.com/sahinsanli" target="_blank" rel="noopener noreferrer" data-cursor>GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/şahin-şanlı/" target="_blank" rel="noopener noreferrer" data-cursor>LinkedIn ↗</a>
+
+    <div class="work__list">
+      <a class="work-row" href="https://github.com/sahinsanli/CozyFocus" target="_blank" rel="noopener noreferrer" data-index="0" data-cursor="view" style="--sw:#DED0B6">
+        <span class="rule"></span>
+        <span class="work-row__num mono-raw">01</span>
+        <h3 class="work-row__title"><span class="work-row__title-in">Cozy Focus Room</span></h3>
+        <div class="work-row__info">
+          <ul class="work-row__tags mono-raw"><li>Flutter</li><li>Firebase</li><li>just_audio</li></ul>
+          <p class="work-row__desc" data-i18n="p1desc"></p>
+        </div>
+        <span class="work-row__year mono-raw">2026<br><span class="muted">Flutter</span></span>
+        <span class="work-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+
+      <a class="work-row" href="https://github.com/sahinsanli/SoundNoter" target="_blank" rel="noopener noreferrer" data-index="1" data-cursor="view" style="--sw:#FF4F1A">
+        <span class="rule"></span>
+        <span class="work-row__num mono-raw">02</span>
+        <h3 class="work-row__title"><span class="work-row__title-in">SoundNoter</span></h3>
+        <div class="work-row__info">
+          <ul class="work-row__tags mono-raw"><li>SwiftUI</li><li>SwiftData</li><li>Gemini API</li></ul>
+          <p class="work-row__desc" data-i18n="p2desc"></p>
+        </div>
+        <span class="work-row__year mono-raw">2026<br><span class="muted">iOS</span></span>
+        <span class="work-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+
+      <a class="work-row" href="https://github.com/sahinsanli/CineSync-" target="_blank" rel="noopener noreferrer" data-index="2" data-cursor="view" style="--sw:#8E8B84">
+        <span class="rule"></span>
+        <span class="work-row__num mono-raw">03</span>
+        <h3 class="work-row__title"><span class="work-row__title-in">CineSync</span></h3>
+        <div class="work-row__info">
+          <ul class="work-row__tags mono-raw"><li>Flutter</li><li>TMDB API</li><li>Firebase</li></ul>
+          <p class="work-row__desc" data-i18n="p3desc"></p>
+        </div>
+        <span class="work-row__year mono-raw">2025<br><span class="muted">Flutter</span></span>
+        <span class="work-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+
+      <a class="work-row" href="https://github.com/sahinsanli/Soundmap" target="_blank" rel="noopener noreferrer" data-index="3" data-cursor="view" style="--sw:#BAC6B2">
+        <span class="rule"></span>
+        <span class="work-row__num mono-raw">04</span>
+        <h3 class="work-row__title"><span class="work-row__title-in">Soundmap</span></h3>
+        <div class="work-row__info">
+          <ul class="work-row__tags mono-raw"><li>UIKit</li><li>MapKit</li><li>AVFoundation</li><li>Firebase</li></ul>
+          <p class="work-row__desc" data-i18n="p4desc"></p>
+        </div>
+        <span class="work-row__year mono-raw">2025<br><span class="muted">iOS</span></span>
+        <span class="work-row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+      </a>
+      <span class="rule rule--end"></span>
     </div>
-  </div>
-</section>
+
+    <a class="work__more mono roll" href="https://github.com/sahinsanli" target="_blank" rel="noopener noreferrer" data-cursor="hover"><span data-i18n="workMore">Tüm projeler GitHub'da</span> ↗</a>
+  </section>
+
+  <!-- ============ CAPABILITIES ============ -->
+  <section class="caps section" id="capabilities">
+    <div class="sec-head grid">
+      <span class="label mono-raw">(03)</span>
+      <span class="label mono" data-i18n="capsSub">Araç kutusu</span>
+    </div>
+    <h2 class="big-title"><span data-split data-i18n="capsTitle">Yetenekler</span></h2>
+
+    <div class="caps__grid">
+      <div class="cap">
+        <span class="rule"></span>
+        <span class="cap__idx mono-raw">A</span>
+        <h3 class="cap__title mono" data-i18n="skillCat1">Mobil</h3>
+        <ul class="cap__list">
+          <li><span>Swift</span></li>
+          <li><span>SwiftUI</span></li>
+          <li><span>UIKit</span></li>
+          <li><span>SwiftData</span></li>
+          <li><span>Flutter</span></li>
+          <li><span>Dart</span></li>
+          <li><span>Provider</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="rule"></span>
+        <span class="cap__idx mono-raw">B</span>
+        <h3 class="cap__title mono" data-i18n="skillCat2">Platform Çerçeveleri</h3>
+        <ul class="cap__list">
+          <li><span>CoreLocation</span></li>
+          <li><span>MapKit</span></li>
+          <li><span>AVFoundation</span></li>
+          <li><span>just_audio</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="rule"></span>
+        <span class="cap__idx mono-raw">C</span>
+        <h3 class="cap__title mono" data-i18n="skillCat3">Backend &amp; Araçlar</h3>
+        <ul class="cap__list">
+          <li><span>Firebase Auth</span></li>
+          <li><span>Cloud Firestore</span></li>
+          <li><span>Gemini API</span></li>
+          <li><span>TMDB API</span></li>
+          <li><span>Git</span></li>
+          <li><span>Linux</span></li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="rule"></span>
+        <span class="cap__idx mono-raw">D</span>
+        <h3 class="cap__title mono" data-i18n="skillCat4">Mimari &amp; Dil</h3>
+        <ul class="cap__list">
+          <li><span>Clean Architecture</span></li>
+          <li><span>MVVM</span></li>
+          <li><span>Repository Pattern</span></li>
+          <li><span>Dependency Injection</span></li>
+          <li><span>C / C++ / Java</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="exp section" id="experience">
+    <div class="sec-head grid">
+      <span class="label mono-raw">(04)</span>
+      <span class="label mono" data-i18n="expSub">Staj ve eğitim</span>
+    </div>
+    <h2 class="big-title"><span data-split data-i18n="expTitle">Deneyim</span></h2>
+
+    <ol class="exp__list">
+      <li class="exp-row">
+        <span class="rule"></span>
+        <span class="exp-row__when mono-raw">09.2025 — 01.2026</span>
+        <h3 class="exp-row__role" data-i18n="e1role">Uzun Dönem Yazılım Mühendisliği Stajyeri</h3>
+        <span class="exp-row__org">Deka Teknoloji</span>
+        <p class="exp-row__desc" data-i18n="e1desc"></p>
+      </li>
+      <li class="exp-row">
+        <span class="rule"></span>
+        <span class="exp-row__when mono-raw">07.2025 — 09.2025</span>
+        <h3 class="exp-row__role" data-i18n="e2role">iOS Geliştirici Stajyeri</h3>
+        <span class="exp-row__org">Kafein Yazılım</span>
+        <p class="exp-row__desc" data-i18n="e2desc"></p>
+      </li>
+      <li class="exp-row">
+        <span class="rule"></span>
+        <span class="exp-row__when mono-raw">07.2024 — 08.2024</span>
+        <h3 class="exp-row__role" data-i18n="e3role">Flutter Geliştirici Stajyeri</h3>
+        <span class="exp-row__org">Bilsoft Yazılım</span>
+        <p class="exp-row__desc" data-i18n="e3desc"></p>
+      </li>
+      <li class="exp-row exp-row--edu">
+        <span class="rule"></span>
+        <span class="exp-row__when mono-raw">2022 — 2026</span>
+        <h3 class="exp-row__role" data-i18n="eduRole">Yazılım Mühendisliği, Lisans</h3>
+        <span class="exp-row__org" data-i18n="eduOrg">Karadeniz Teknik Üniversitesi</span>
+        <p class="exp-row__desc" data-i18n="eduDesc"></p>
+      </li>
+      <li class="rule rule--end" aria-hidden="true"></li>
+    </ol>
+  </section>
 
 </main>
 
-<footer class="footer">
-  <span>© 2026 Şahin Şanlı</span>
-  <button class="to-top" id="toTop" aria-label="Back to top" data-cursor>↑</button>
-</footer>
+<!-- ============ CONTACT / FOOTER (reveal) ============ -->
+<div class="footer-wrap" id="contact">
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="sec-head grid">
+        <span class="label mono-raw">(05)</span>
+        <span class="label mono" data-i18n="contactEyebrow">Bir sonraki projen mi var?</span>
+      </div>
 
-<script src="i18n.js"></script>
-<script src="main.js"></script>
+      <h2 class="footer__title">
+        <span class="footer__line" data-i18n="contactLine1">Birlikte bir şey</span>
+        <span class="footer__line"><em class="serif" data-i18n="contactLine2">inşa edelim.</em></span>
+      </h2>
+
+      <div class="footer__cta">
+        <div class="footer__mail-group">
+          <a class="footer__mail" href="mailto:sahinsanli123@gmail.com" data-cursor="hover">sahinsanli123@gmail.com</a>
+          <button type="button" class="footer__copy mono" id="copyMail" data-email="sahinsanli123@gmail.com" data-cursor="hide">
+            <span data-i18n="copyMail">Kopyala</span>
+          </button>
+        </div>
+        <div class="footer__btn-wrap">
+          <a class="footer__btn" href="mailto:sahinsanli123@gmail.com" data-magnetic data-cursor="hide">
+            <span class="footer__btn-text" data-i18n="contactCta">Mail at</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__bottom grid">
+        <div class="footer__col">
+          <span class="mono muted" data-i18n="footSocial">Sosyal</span>
+          <a class="mono-raw roll" href="https://github.com/sahinsanli" target="_blank" rel="noopener noreferrer" data-cursor="hover"><span>GitHub ↗</span></a>
+          <a class="mono-raw roll" href="https://www.linkedin.com/in/%C5%9Fahin-%C5%9Fanl%C4%B1/" target="_blank" rel="noopener noreferrer" data-cursor="hover"><span>LinkedIn ↗</span></a>
+        </div>
+        <div class="footer__col mono-raw">
+          <span class="mono muted" data-i18n="footTime">Yerel saat</span>
+          <span><span data-clock>--:--:--</span> GMT+3</span>
+        </div>
+        <div class="footer__col">
+          <span class="mono muted" data-i18n="footCredit">Tasarım &amp; kod</span>
+          <span class="mono-raw">© 2026 Şahin Şanlı</span>
+        </div>
+        <div class="footer__col footer__col--end">
+          <button type="button" class="to-top mono roll" data-cursor="hover"><span data-i18n="backTop">Başa dön</span> ↑</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/CustomEase.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="main.js" defer></script>
 </body>
 </html>
