@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Şahin Şanlı</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111110'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23FF4F1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEECE7;
+    --ink: #111110;
+    --accent: #FF4F1A;
+    --mute: #939089;
+    --line: rgba(238, 236, 231, .16);
+    --pad: clamp(18px, 2.4vw, 40px);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px var(--pad) var(--pad);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .mono {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+  .mid {
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 48px 0;
+  }
+  .code {
+    font-size: clamp(112px, 24vw, 340px);
+    font-weight: 500;
+    line-height: .82;
+    letter-spacing: -.068em;
+    font-variant-numeric: tabular-nums;
+  }
+  .code em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .msg {
+    font-size: clamp(22px, 2.4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    max-width: 22ch;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+  }
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(255, 79, 26, .38);
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="dot"></span><span>Şahin Şanlı</span></a>
+    <span class="mono" id="errLabel">Hata / 404</span>
+  </header>
+
+  <main class="mid">
+    <h1 class="code">4<em>0</em>4</h1>
+    <p class="msg" id="errMsg">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+    <a class="cta" href="/" id="errBtn">← Ana sayfaya dön</a>
+  </main>
+
+  <footer class="foot mono">
+    <span>sahinsanli.github.io</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script>
+    try {
+      if (localStorage.getItem('lang') === 'en') {
+        document.documentElement.lang = 'en';
+        document.getElementById('errLabel').textContent = 'Error / 404';
+        document.getElementById('errMsg').textContent = 'The page you are looking for may have moved or never existed.';
+        document.getElementById('errBtn').textContent = '← Back to home';
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
